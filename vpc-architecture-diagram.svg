@@ -1,0 +1,55 @@
+<svg viewBox="0 0 900 620" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="620" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="450" y="40" text-anchor="middle" font-size="22" font-weight="bold" fill="#0B2545">Custom VPC Architecture — my-custom-vpc</text>
+  <text x="450" y="62" text-anchor="middle" font-size="12" fill="#666666">Region: us-east-2 (Ohio)</text>
+
+  <!-- Internet cloud -->
+  <ellipse cx="450" cy="110" rx="90" ry="34" fill="#F4F4F4" stroke="#0B2545" stroke-width="1.5"/>
+  <text x="450" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#0B2545">THE INTERNET</text>
+
+  <!-- Arrow down to IGW -->
+  <line x1="450" y1="144" x2="450" y2="180" stroke="#0B2545" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- VPC outer box -->
+  <rect x="80" y="180" width="740" height="400" rx="10" fill="#FFFFFF" stroke="#FF9900" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <text x="100" y="205" font-size="14" font-weight="bold" fill="#FF9900">VPC: my-custom-vpc  (10.0.0.0/16)</text>
+
+  <!-- Internet Gateway box -->
+  <rect x="360" y="215" width="180" height="55" rx="6" fill="#0B2545"/>
+  <text x="450" y="238" text-anchor="middle" font-size="13" font-weight="bold" fill="#FFFFFF">Internet Gateway</text>
+  <text x="450" y="256" text-anchor="middle" font-size="11" fill="#FFFFFF">my-igw</text>
+
+  <!-- Arrow down to Route Table -->
+  <line x1="450" y1="270" x2="450" y2="310" stroke="#0B2545" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Route Table box -->
+  <rect x="290" y="310" width="320" height="80" rx="6" fill="#F4F4F4" stroke="#0B2545" stroke-width="1.5"/>
+  <text x="450" y="333" text-anchor="middle" font-size="13" font-weight="bold" fill="#0B2545">Route Table</text>
+  <text x="450" y="351" text-anchor="middle" font-size="10.5" fill="#333333">rtb-0084b9b5724fd37cc</text>
+  <text x="450" y="369" text-anchor="middle" font-size="10.5" fill="#333333">Rule: 0.0.0.0/0 &#8594; my-igw</text>
+  <text x="450" y="384" text-anchor="middle" font-size="9.5" fill="#888888">Rule: 10.0.0.0/16 &#8594; local</text>
+
+  <!-- Arrow down to Subnet -->
+  <line x1="450" y1="390" x2="450" y2="425" stroke="#0B2545" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Public Subnet box -->
+  <rect x="260" y="425" width="380" height="100" rx="6" fill="#FFFFFF" stroke="#1E7B34" stroke-width="2"/>
+  <text x="450" y="450" text-anchor="middle" font-size="13" font-weight="bold" fill="#1E7B34">Public Subnet: my-public-subnet</text>
+  <text x="450" y="468" text-anchor="middle" font-size="10.5" fill="#333333">10.0.1.0/24  |  Availability Zone: us-east-2a</text>
+
+  <!-- EC2 placeholder inside subnet -->
+  <rect x="345" y="480" width="210" height="34" rx="5" fill="#F4F4F4" stroke="#888888" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="450" y="501" text-anchor="middle" font-size="10.5" fill="#666666">[ EC2 instance would launch here ]</text>
+
+  <!-- Legend -->
+  <text x="100" y="555" font-size="10.5" fill="#666666">Solid navy line = confirmed traffic path this session</text>
+  <text x="100" y="572" font-size="10.5" fill="#666666">Dashed box = future step, not yet built</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#0B2545"/>
+    </marker>
+  </defs>
+</svg>
